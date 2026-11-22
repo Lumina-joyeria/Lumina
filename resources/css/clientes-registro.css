@@ -1,0 +1,162 @@
+.lumina-inline-link {
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.lumina-header-logout {
+    display: flex;
+    margin: 0;
+}
+
+.lumina-header-logout .header-action {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: inherit;
+}
+
+.lumina-readonly-field {
+    background: #f5f1eb;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+    CONTENEDOR DE MI CUENTA
+========================================== */
+
+.lumina-account {
+    max-width: 870px;
+}
+
+
+/* ==========================================
+    ENCABEZADO DE MI CUENTA
+========================================== */
+
+.lumina-account__intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 26px;
+    border: 1px solid var(--line);
+    background: white;
+    margin-bottom: 30px;
+}
+
+.lumina-account__intro h2 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.lumina-account__intro p:not(.eyebrow) {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.lumina-account__title {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+
+/* ==========================================
+    TARJETAS DE PEDIDOS
+========================================== */
+
+.lumina-account__order {
+    margin-bottom: 16px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.lumina-account__orderhead,
+.lumina-account__products li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.lumina-account__orderhead {
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+}
+
+.lumina-account__status {
+    padding: 4px 10px;
+    background: var(--cream);
+    border-radius: 18px;
+    font-size: .75rem;
+    color: var(--forest);
+}
+
+
+/* ==========================================
+    PRODUCTOS DEL PEDIDO
+========================================== */
+
+.lumina-account__products {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+}
+
+.lumina-account__products li {
+    padding: 6px 0;
+    font-size: .86rem;
+}
+
+
+/* ==========================================
+    TOTAL Y ESTADOS VACÍOS
+========================================== */
+
+.lumina-account__total {
+    text-align: right;
+    font-weight: 700;
+}
+
+.lumina-account__empty {
+    text-align: center;
+    padding: 38px 20px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.lumina-account__empty .icon {
+    color: var(--gold);
+}
+
+.lumina-account__note {
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+
+/* ==========================================
+    DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 640px) {
+
+    .lumina-account__intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lumina-account__order {
+        padding: 16px;
+    }
+
+}

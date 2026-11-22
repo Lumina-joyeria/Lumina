@@ -42,7 +42,18 @@ class ClienteController extends Controller
 
     public function update(Request $request, Cliente $cliente)
     {
-        $cliente->update($this->validarDatos($request, $cliente));
+        $datos = $this->validarDatos($request, $cliente);
+
+        if ($cliente->id_usuario !== null && (
+            $datos['nombre'] !== $cliente->nombre ||
+            mb_strtolower($datos['correo']) !== mb_strtolower($cliente->correo)
+        )) {
+            return back()->withErrors([
+                'correo' => 'Los datos de identidad de una cuenta registrada no se modifican desde este formulario.'
+            ])->withInput();
+        }
+
+        $cliente->update($datos);
 
         return redirect()
             ->route('clientes.index')
@@ -51,6 +62,11 @@ class ClienteController extends Controller
 
     public function destroy(Cliente $cliente)
     {
+        if ($cliente->id_usuario !== null) {
+            return redirect()->route('clientes.index')
+                ->with('error', 'No se puede eliminar la ficha de una cuenta registrada.');
+        }
+
         if ($cliente->pedidos()->exists()) {
             return redirect()
                 ->route('clientes.index')
@@ -72,9 +88,17 @@ class ClienteController extends Controller
             $correoUnico->ignore($cliente);
         }
 
+        // Las fichas de cuentas verifican su identidad contra usuarios.
+        // Pueden coexistir clientes antiguos con el mismo correo, pero
+        // no se permite cambiar nombre/correo desde este CRUD.
+        $reglasCorreo = ['required', 'email', 'max:100'];
+        if (!$cliente || $cliente->id_usuario === null) {
+            $reglasCorreo[] = $correoUnico;
+        }
+
         return $request->validate([
             'nombre' => ['required', 'string', 'max:100'],
-            'correo' => ['required', 'email', 'max:100', $correoUnico],
+            'correo' => $reglasCorreo,
             'telefono' => ['nullable', 'string', 'max:20'],
         ], [
             'nombre.required' => 'Escribe el nombre del cliente.',

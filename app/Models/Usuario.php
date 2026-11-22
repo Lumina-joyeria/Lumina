@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Usuario extends Authenticatable
 {
@@ -14,9 +15,20 @@ class Usuario extends Authenticatable
     public $timestamps = false;
     
     protected $fillable = [
-        'nombre',
-        'correo'
+        'nombre', 'correo', 'contrasena', 'id_rol',
     ];
+
+    protected $hidden = ['contrasena', 'remember_token'];
+
+    public function cliente(): HasOne
+    {
+        return $this->hasOne(Cliente::class, 'id_usuario', 'id');
+    }
+
+    public function esCliente(): bool
+    {
+        return $this->rol?->nombre === 'Cliente';
+    }
     
     public function rol(): BelongsTo
     {

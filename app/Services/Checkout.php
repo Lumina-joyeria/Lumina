@@ -5,14 +5,15 @@ namespace App\Services;
 use App\Models\Cliente;
 use App\Models\Pedido;
 use App\Models\Producto;
+use App\Models\Usuario;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class Checkout
 {
-    public function registrar(string $token, array $cantidades, array $precios, array $datos): int
+    public function registrar(string $token, array $cantidades, array $precios, Usuario $usuario, ?string $telefono = null): int
     {
-        return DB::transaction(function () use ($token, $cantidades, $precios, $datos): int {
+        return DB::transaction(function () use ($token, $cantidades, $precios, $usuario, $telefono): int {
             DB::table('checkout_intentos')->insertOrIgnore(['token' => $token]);
             $intento = DB::table('checkout_intentos')->where('token', $token);
             $pedidoRegistrado = $intento->lockForUpdate()->value('id_pedido');
@@ -61,10 +62,20 @@ class Checkout
                 ];
             }
 
+            // La identidad procede exclusivamente de la sesión autenticada.
+            // Nunca asignar un pedido por un correo recibido del navegador.
             $cliente = Cliente::firstOrCreate(
-                ['correo' => $datos['correo']],
-                ['nombre' => $datos['nombre'], 'telefono' => $datos['telefono'] ?? null]
+                ['id_usuario' => $usuario->id],
+                [
+                    'nombre' => $usuario->nombre,
+                    'correo' => $usuario->correo,
+                    'telefono' => $telefono,
+                ]
             );
+
+            if ($telefono !== null && $cliente->telefono !== $telefono) {
+                $cliente->update(['telefono' => $telefono]);
+            }
 
             $pedido = Pedido::create([
                 'id_cliente' => $cliente->id,

@@ -12,6 +12,10 @@ class AuthController extends Controller
 {
     public function showLogin(Request $request)
     {
+        if (Auth::check()) {
+            return redirect()->route(Auth::user()->esCliente() ? 'cuenta.index' : 'panel.index');
+        }
+
         $segundosBloqueo = 0;
         $correoBloqueado = $request->session()->get('login_lock_email');
 
@@ -64,7 +68,9 @@ class AuthController extends Controller
 
             $request->session()->regenerate();
 
-            return redirect('/panel');
+            return redirect()->intended(
+                Auth::user()->esCliente() ? route('cuenta.index') : route('panel.index')
+            );
         }
 
         RateLimiter::hit($clave, 60);

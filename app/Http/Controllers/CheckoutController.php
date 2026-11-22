@@ -34,6 +34,8 @@ class CheckoutController extends Controller
             'items' => $items,
             'total' => $items->sum('subtotal'),
             'token' => $token,
+            'usuario' => $request->user(),
+            'cliente' => $request->user()->cliente,
         ]);
     }
 
@@ -53,26 +55,18 @@ class CheckoutController extends Controller
 
         try {
             $datos = $request->validate([
-                'nombre' => ['required', 'string', 'max:100'],
-                'correo' => ['required', 'email', 'max:100'],
                 'telefono' => ['nullable', 'string', 'max:20'],
             ], [
-                'nombre.required' => 'Escribe tu nombre.',
-                'nombre.string' => 'El nombre debe ser texto.',
-                'nombre.max' => 'El nombre admite hasta :max caracteres.',
-                'correo.required' => 'Escribe tu correo electrónico.',
-                'correo.email' => 'Escribe un correo electrónico válido.',
-                'correo.max' => 'El correo admite hasta :max caracteres.',
                 'telefono.string' => 'El teléfono debe ser texto.',
                 'telefono.max' => 'El teléfono admite hasta :max caracteres.',
             ]);
 
-            $datos['correo'] = Str::lower($datos['correo']);
             $pedidoId = $checkout->registrar(
                 $token,
                 $carrito->cantidades(),
                 $sesion->get('checkout.precios', []),
-                $datos
+                $request->user(),
+                $datos['telefono'] ?? null
             );
         } catch (ValidationException $error) {
             $ruta = array_key_exists('carrito', $error->errors()) ? 'carrito.index' : 'checkout.index';

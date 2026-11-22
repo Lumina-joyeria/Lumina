@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RegistroClienteController;
+use App\Http\Controllers\CuentaClienteController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ClienteController;
@@ -20,13 +22,23 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
+// Registro público exclusivo para clientes (nunca asigna permisos administrativos).
+Route::middleware('guest')->group(function (): void {
+    Route::get('/registro', [RegistroClienteController::class, 'create'])->name('registro.create');
+    Route::post('/registro', [RegistroClienteController::class, 'store'])
+        ->middleware('throttle:5,1')->name('registro.store');
+});
+
+Route::get('/mi-cuenta', [CuentaClienteController::class, 'index'])
+    ->middleware('auth')->name('cuenta.index');
+
 Route::get('/panel', function () {
     return view('panel', [
         'nombre' => \Illuminate\Support\Facades\Auth::user()->nombre,
     ]);
-})->middleware('auth');
+})->middleware(['auth', 'solo.personal'])->name('panel.index');
 
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::get('/admin', function () {
     return 'Bienvenido al área administrativa de LÚMINA.';

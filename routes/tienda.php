@@ -27,6 +27,7 @@ Route::prefix('carrito')
     });
 
 Route::prefix('checkout')
+    ->middleware('auth')
     ->name('checkout.')
     ->group(function (): void {
         Route::get('/', [CheckoutController::class, 'index'])

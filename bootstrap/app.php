@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'solo.admin' => \App\Http\Middleware\SoloAdministrador::class,
+            'solo.personal' => \App\Http\Middleware\SoloPersonal::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

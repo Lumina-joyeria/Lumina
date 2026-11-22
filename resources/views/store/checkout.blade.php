@@ -31,55 +31,20 @@
 
                 <div class="form-grid">
                     <div class="field field--wide">
-                        <label for="checkout-nombre">Nombre completo</label>
-                        <input
-                            class="input"
-                            id="checkout-nombre"
-                            name="nombre"
-                            value="{{ is_string(old('nombre')) ? old('nombre') : '' }}"
-                            maxlength="100"
-                            autocomplete="name"
-                            required
-                            @error('nombre') aria-invalid="true" aria-describedby="checkout-nombre-error" @enderror
-                        >
-                        @error('nombre')
-                            <p class="field__error" id="checkout-nombre-error">{{ $message }}</p>
-                        @enderror
+                        <label>Nombre de la cuenta</label>
+                        <p class="lumina-readonly-field">{{ $usuario->nombre }}</p>
                     </div>
-
-                    <div class="field">
-                        <label for="checkout-correo">Correo electrónico</label>
-                        <input
-                            class="input"
-                            type="email"
-                            id="checkout-correo"
-                            name="correo"
-                            value="{{ is_string(old('correo')) ? old('correo') : '' }}"
-                            maxlength="100"
-                            autocomplete="email"
-                            required
-                            @error('correo') aria-invalid="true" aria-describedby="checkout-correo-error" @enderror
-                        >
-                        @error('correo')
-                            <p class="field__error" id="checkout-correo-error">{{ $message }}</p>
-                        @enderror
+                    <div class="field field--wide">
+                        <label>Correo de la cuenta</label>
+                        <p class="lumina-readonly-field">{{ $usuario->correo }}</p>
+                        <p class="field__hint">Este pedido se asociará a tu cuenta de LÚMINA.</p>
                     </div>
-
-                    <div class="field">
-                        <label for="checkout-telefono">Teléfono (opcional)</label>
-                        <input
-                            class="input"
-                            type="tel"
-                            id="checkout-telefono"
-                            name="telefono"
-                            value="{{ is_string(old('telefono')) ? old('telefono') : '' }}"
-                            maxlength="20"
-                            autocomplete="tel"
-                            @error('telefono') aria-invalid="true" aria-describedby="checkout-telefono-error" @enderror
-                        >
-                        @error('telefono')
-                            <p class="field__error" id="checkout-telefono-error">{{ $message }}</p>
-                        @enderror
+                    <div class="field field--wide">
+                        <label for="checkout-telefono">Teléfono de contacto (opcional)</label>
+                        <input class="input" type="tel" id="checkout-telefono" name="telefono"
+                            value="{{ old('telefono', $cliente?->telefono) }}" maxlength="20" autocomplete="tel"
+                            @error('telefono') aria-invalid="true" @enderror>
+                        @error('telefono') <p class="field__error">{{ $message }}</p> @enderror
                     </div>
                 </div>
 

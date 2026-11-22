@@ -1,4 +1,5 @@
 import './bootstrap';
+import './asistente.js';
 
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const mobileNav = document.querySelector('[data-mobile-nav]');
@@ -25,13 +26,33 @@ document.querySelector('[data-sidebar-open]')?.addEventListener('click', () => s
 document.querySelector('[data-sidebar-close]')?.addEventListener('click', () => setSidebar(false));
 sidebarBackdrop?.addEventListener('click', () => setSidebar(false));
 
-document.querySelector('[data-password-toggle]')?.addEventListener('click', (event) => {
-    const input = document.querySelector('[data-password]');
-    if (!input) return;
-    const reveal = input.type === 'password';
-    input.type = reveal ? 'text' : 'password';
-    event.currentTarget.setAttribute('aria-label', reveal ? 'Ocultar contraseña' : 'Mostrar contraseña');
+
+// Mostrar u ocultar contraseñas de forma independiente.
+document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+
+    button.addEventListener('click', () => {
+
+        const input = button
+            .closest('.field__control')
+            ?.querySelector('[data-password]');
+
+        if (!input) {
+            return;
+        }
+
+        const mostrar = input.type === 'password';
+
+        input.type = mostrar ? 'text' : 'password';
+
+        button.setAttribute(
+            'aria-label',
+            mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'
+        );
+
+    });
+
 });
+
 
 const loginLock = document.querySelector('[data-login-lock]');
 
@@ -62,7 +83,7 @@ if (loginLock) {
         message.textContent = 'El bloqueo temporal terminó.';
         loginLock.classList.replace('alert--error', 'alert--success');
         submit.disabled = false;
-        submitLabel.textContent = 'Ingresar al panel';
+        submitLabel.textContent = 'Iniciar sesión';
     }, 1000);
 }
 

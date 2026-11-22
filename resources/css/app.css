@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+@import './asistente.css';
+@import './clientes-registro.css';
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -2064,13 +2067,40 @@ svg.icon {
     color: var(--ink);
 }
 
+
+/* ==========================================
+   LÚMINA | VENTANA DE CONFIRMACIÓN
+========================================== */
+
 .confirm-dialog {
+    /* Centrar en la pantalla */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    /* Dimensiones */
     width: min(430px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    /* Diseño */
     border: 0;
+    border-radius: 12px;
     padding: 34px;
+    background: #ffffff;
     text-align: center;
     color: var(--ink);
+
+    /* Comportamiento */
+    overflow-y: auto;
+
+    /* Sombra */
     box-shadow: 0 30px 90px rgba(12, 20, 16, 0.3);
+}
+
+/* Fondo oscuro detrás de la ventana */
+.confirm-dialog::backdrop {
+    background: rgba(10, 17, 14, 0.65);
+    backdrop-filter: blur(3px);
 }
 
 .confirm-dialog::backdrop {
@@ -3052,4 +3082,98 @@ svg.icon {
     background: var(--forest);
     transform: none;
     box-shadow: none;
+}
+
+
+/* ==========================================
+    LÚMINA - SCROLL INDEPENDIENTE DEL SIDEBAR
+========================================== */
+
+/* Mantener el menú dentro de la pantalla */
+.sidebar {
+    overflow: hidden;
+}
+
+/* Mantener visible el encabezado y el perfil */
+.sidebar__head,
+.sidebar__foot {
+    flex-shrink: 0;
+}
+
+/* Permitir desplazamiento independiente */
+.sidebar__nav {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior-y: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #64786e transparent;
+}
+
+/* Evitar que los enlaces se compriman */
+.sidebar__nav a {
+    flex-shrink: 0;
+}
+
+/* Productos agotados */
+.product-detail .button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+    LÚMINA | TARJETAS CLICABLES DEL CATÁLOGO
+========================================== */
+
+/* Posicionamiento de cada tarjeta */
+.product-card {
+    position: relative;
+}
+
+/* Ampliar el enlace a toda la tarjeta */
+.product-card a.product-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Indicar que la tarjeta es interactiva */
+.product-card:has(a.product-card__link) {
+    cursor: pointer;
+}
+
+/* Resaltar el enfoque mediante teclado */
+.product-card a.product-card__link:focus-visible::after {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+    LÚMINA | AGREGAR AL CARRITO DESDE CATÁLOGO
+========================================== */
+
+.product-card__quick-add {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+}
+
+.product-card__quick-add .button {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.product-card__quick-add .button:hover {
+    opacity: 0.9;
 }

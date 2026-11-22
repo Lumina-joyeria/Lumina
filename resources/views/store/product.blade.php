@@ -116,7 +116,12 @@
                         >
                             <x-icon name="cart" />
 
+                        @if ($producto->stock > 0)
                             Agregar al carrito
+                        @else
+                            Producto agotado
+                        @endif
+
                         </button>
 
                     </form>

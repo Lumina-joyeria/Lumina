@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17221d">
     <title>Iniciar sesión | LÚMINA</title>
+    <link
+    rel="icon"
+    type="image/png"
+    href="{{ asset('images/lumina/LÚMINA.PNG') }}"
+    >
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="auth-body">
@@ -44,7 +49,7 @@
                 <p class="eyebrow">Bienvenido de vuelta</p>
                 <h2>Inicia sesión</h2>
                 <p class="auth-intro">
-                    Ingresa tus credenciales para acceder al panel.
+                    Ingresa tus credenciales para acceder a tu cuenta.
                 </p>
 
                 @if ($loginLockSeconds > 0)
@@ -151,7 +156,7 @@
                         @disabled($loginLockSeconds > 0)
                     >
                         <span data-login-submit-label>
-                            {{ $loginLockSeconds > 0 ? "Espera {$loginLockSeconds} s" : 'Ingresar al panel' }}
+                            {{ $loginLockSeconds > 0 ? "Espera {$loginLockSeconds} s" : 'Iniciar sesión' }}
                         </span>
                         <x-icon name="arrow-right" size="18" />
                     </button>
@@ -159,7 +164,7 @@
 
                 <p class="auth-help">
                     <x-icon name="info" size="17" />
-                    ¿Necesitas acceso? Solicítalo al administrador de LÚMINA.
+                    ¿Eres cliente nuevo? <a class="lumina-inline-link" href="{{ route('registro.create') }}">Crea tu cuenta</a>.
                 </p>
             </div>
         </section>

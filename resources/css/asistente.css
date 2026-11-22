@@ -1,0 +1,357 @@
+/* ======================================
+    LÚMINA - ASISTENTE VIRTUAL GEMINI
+    Estilos independientes del resto
+    de la aplicación.
+====================================== */
+
+.lumina-asistente {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    right: 22px;
+    z-index: 500;
+    font-family: var(--sans, system-ui, sans-serif);
+    line-height: 1.45;
+}
+
+/* Respetar elementos ocultos */
+.lumina-asistente [hidden] {
+    display: none !important;
+}
+
+/* Accesibilidad */
+.lumina-asistente__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Botón flotante */
+.lumina-asistente__launcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 20px;
+    margin-left: auto;
+    border: 1px solid #cba877;
+    border-radius: 50px;
+    background: #17251f;
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(10, 24, 17, 0.24);
+    font-size: 0.86rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.lumina-asistente__launcher:hover {
+    background: #2a4034;
+    transform: translateY(-2px);
+}
+
+.lumina-asistente__launcher:focus-visible,
+.lumina-asistente__close:focus-visible,
+.lumina-asistente__enviar:focus-visible,
+.lumina-asistente__form textarea:focus-visible {
+    outline: 3px solid #cba877;
+    outline-offset: 2px;
+}
+
+/* Ventana principal */
+.lumina-asistente__panel {
+    display: flex;
+    flex-direction: column;
+    width: min(390px, calc(100vw - 28px));
+    height: min(560px, calc(100dvh - 108px));
+    min-height: 310px;
+    margin-bottom: 12px;
+    border: 1px solid #e5ddd1;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fffdf9;
+    box-shadow: 0 22px 60px rgba(15, 24, 19, 0.22);
+}
+
+/* Encabezado del chat */
+.lumina-asistente__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 17px 15px;
+    background: #17251f;
+    color: #ffffff;
+}
+
+.lumina-asistente__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lumina-asistente__emblem {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(217, 185, 135, 0.5);
+    border-radius: 50%;
+    color: #e0be8b;
+}
+
+.lumina-asistente__identity strong {
+    display: block;
+    font-size: 0.89rem;
+}
+
+.lumina-asistente__identity small {
+    display: block;
+    font-size: 0.69rem;
+    opacity: 0.8;
+}
+
+/* Cerrar ventana */
+.lumina-asistente__close {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* Área de conversación */
+.lumina-asistente__messages {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 18px 14px;
+    overflow-y: auto;
+    background: #f8f5f0;
+}
+
+/* Mensajes */
+.lumina-asistente__message {
+    max-width: 91%;
+    padding: 11px 13px;
+    border-radius: 13px;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.lumina-asistente__message--bot {
+    align-self: flex-start;
+    border: 1px solid #e8dfd4;
+    border-bottom-left-radius: 4px;
+    background: #ffffff;
+    color: #24332a;
+}
+
+.lumina-asistente__message--user {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: #243a2d;
+    color: #ffffff;
+}
+
+/* Indicador de espera */
+.lumina-asistente__message--loading {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Productos recomendados */
+.lumina-asistente__products {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.lumina-asistente__products small {
+    color: #656c65;
+    font-size: 0.69rem;
+}
+
+.lumina-asistente__products a {
+    max-width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #dcc5a3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #26392d;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: #c3a67d;
+    text-underline-offset: 2px;
+}
+
+.lumina-asistente__products a:hover {
+    background: #f7ede0;
+}
+
+/* Formulario */
+.lumina-asistente__form {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 12px 6px;
+    border-top: 1px solid #e9e2d7;
+}
+
+.lumina-asistente__form textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 43px;
+    max-height: 100px;
+    resize: vertical;
+    padding: 11px;
+    border: 1px solid #d9d1c5;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #24332a;
+    font-size: 0.82rem;
+    line-height: 1.3;
+}
+
+/* Botón enviar */
+.lumina-asistente__enviar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: #17251f;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.lumina-asistente__enviar:hover {
+    background: #2a4034;
+}
+
+.lumina-asistente__enviar:disabled {
+    opacity: 0.45;
+    cursor: wait;
+}
+
+/* Aviso informativo */
+.lumina-asistente__nota {
+    margin: 0;
+    padding: 1px 13px 10px;
+    background: #fffdf9;
+    color: #6c746f;
+    text-align: center;
+    font-size: 0.65rem;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 520px) {
+
+    .lumina-asistente {
+        right: 12px;
+        bottom: max(
+            12px,
+            env(safe-area-inset-bottom)
+        );
+    }
+
+    .lumina-asistente__launcher {
+        min-height: 48px;
+        padding: 0 13px;
+        font-size: 0.76rem;
+    }
+
+    .lumina-asistente__panel {
+        height: min(
+            510px,
+            calc(100dvh - 83px)
+        );
+    }
+}
+
+/* Alineación correcta de los mensajes */
+.lumina-asistente__messages {
+    text-align: left;
+}
+
+.lumina-asistente__message {
+    text-align: left;
+}
+
+/* Mensaje inicial de bienvenida */
+.lumina-asistente__message--welcome {
+    align-self: flex-start;
+    white-space: normal;
+    text-align: left;
+}
+
+.lumina-asistente__message--welcome p {
+    margin: 0 0 10px;
+    line-height: 1.55;
+}
+
+.lumina-asistente__message--welcome p:last-child {
+    margin-bottom: 0;
+}
+
+/* Ocultar el botón flotante cuando el chat esté abierto */
+.lumina-asistente__panel:not([hidden])
++ .lumina-asistente__launcher {
+    display: none;
+}
+
+/* Acciones del encabezado del asistente */
+.lumina-asistente__actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Botón para limpiar la conversación */
+.lumina-asistente__clear {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lumina-asistente__clear:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.lumina-asistente__clear:focus-visible {
+    outline: 3px solid #cba877;
+    outline-offset: 2px;
+}
+
+.lumina-asistente__clear:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

@@ -90,13 +90,44 @@
                             <div><dt>Subtotal</dt><dd>${{ number_format($total, 2) }}</dd></div>
                             <div><dt>Total</dt><dd>${{ number_format($total, 2) }}</dd></div>
                         </dl>
-                        @if ($disponible && \Illuminate\Support\Facades\Route::has('checkout.index'))
-                            <a class="button button--primary button--full" href="{{ route('checkout.index') }}">
-                                Continuar al checkout
-                            </a>
-                        @elseif (!$disponible)
-                            <p class="field__error">Revisa la disponibilidad de los productos antes de continuar.</p>
-                        @endif
+                            @if ($disponible && \Illuminate\Support\Facades\Route::has('checkout.index'))
+
+                                @auth
+                                    <a
+                                        class="button button--primary button--full"
+                                        href="{{ route('checkout.index') }}"
+                                    >
+                                        Continuar al checkout
+                                    </a>
+                                @else
+                                    <p>
+                                        Para finalizar tu pedido necesitas
+                                        una cuenta de LÚMINA.
+                                    </p>
+
+                                    <a
+                                        class="button button--primary button--full"
+                                        href="{{ route('checkout.index') }}"
+                                    >
+                                        Iniciar sesión
+                                    </a>
+
+                                    <a
+                                        class="button button--ghost button--full"
+                                        href="{{ route('registro.create') }}"
+                                    >
+                                        Crear cuenta
+                                    </a>
+                                @endauth
+
+                            @elseif (!$disponible)
+
+                                <p class="field__error">
+                                    Revisa la disponibilidad de los productos
+                                    antes de continuar.
+                                </p>
+
+                            @endif
                     </aside>
                 </div>
             @endif

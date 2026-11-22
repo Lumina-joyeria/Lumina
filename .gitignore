@@ -21,3 +21,6 @@
 /storage/framework/sessions/*
 /storage/framework/views/*
 /public/storage
+
+# Archivos compilados por Vite
+/public/build/

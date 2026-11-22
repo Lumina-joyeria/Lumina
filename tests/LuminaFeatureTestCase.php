@@ -47,6 +47,7 @@ abstract class LuminaFeatureTestCase extends TestCase
             $table->string('nombre', 100);
             $table->string('correo', 100);
             $table->string('telefono', 20)->nullable();
+            $table->foreignId('id_usuario')->nullable()->unique()->constrained('usuarios')->nullOnDelete();
             $table->timestamp('fecha_registro')->useCurrent();
         });
 
@@ -60,6 +61,7 @@ abstract class LuminaFeatureTestCase extends TestCase
         DB::table('roles')->insert([
             ['id' => 1, 'nombre' => 'Administrador'],
             ['id' => 2, 'nombre' => 'Empleado'],
+            ['id' => 3, 'nombre' => 'Cliente'],
         ]);
     }
 
