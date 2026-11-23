@@ -24,3 +24,4 @@
 
 # Archivos compilados por Vite
 /public/build/
+!lumina_entrega.sql
