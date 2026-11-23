@@ -1,45 +1,78 @@
-# LÚMINA — Sistema de Gestión para Joyería
+# 💎 LÚMINA — Sistema de Gestión para Joyería
 
-LÚMINA es una aplicación web para la gestión de una joyería, desarrollada como proyecto académico de Programación Web.
+LÚMINA es una aplicación web desarrollada para gestionar las operaciones comerciales y administrativas de una joyería. Permite administrar productos, inventario, clientes, pedidos y movimientos financieros mediante una interfaz moderna y adaptable a diferentes dispositivos.
 
-El sistema busca integrar la administración de productos, categorías, clientes y pedidos con una tienda en línea de diseño moderno y elegante.
+El sistema incorpora inteligencia artificial mediante **Google Gemini**, proporcionando funcionalidades de asistencia inteligente dentro de la plataforma.
 
-## Tecnologías
+## 👥 Integrantes del equipo
 
-- **Backend:** PHP 8.3 y Laravel 13.
-- **Base de datos:** MySQL.
-- **Frontend:** HTML, CSS, JavaScript y Blade.
-- **Entorno de desarrollo:** Laragon.
-- **Control de versiones:** Git y GitHub.
+- José Alberto Rosado Dominguez
+- Zahid Joel Zambrano Moreira
 
-## Funcionalidades implementadas
+## 🛠️ Tecnologías utilizadas
 
-- Inicio y cierre de sesión.
-- Autenticación de usuarios.
-- Protección de rutas y control de acceso por roles.
-- Registro, consulta, actualización y eliminación de categorías.
-- Validación de formularios.
-- Protección para evitar la eliminación de categorías con productos asociados.
+- **PHP:** desarrollo de la lógica del servidor.
+- **Laravel 12:** framework principal para la arquitectura MVC.
+- **MySQL:** almacenamiento y gestión de la base de datos.
+- **HTML5:** estructura de las interfaces.
+- **CSS3:** diseño y presentación visual.
+- **JavaScript:** interactividad y funcionalidades dinámicas.
+- **Google Gemini API:** integración de inteligencia artificial.
+- **Laragon:** entorno de desarrollo local.
+- **InfinityFree:** alojamiento y despliegue de la aplicación.
+- **Git y GitHub:** control de versiones y colaboración.
 
-## Funcionalidades en desarrollo
+## ⚙️ Funcionalidades del sistema
 
-- Gestión de productos e inventario.
-- Administración de clientes.
-- Gestión de pedidos y ventas.
-- Tienda en línea e integración del frontend.
-- Reportes y movimientos financieros.
+### Gestión de usuarios
+- Registro e inicio de sesión.
+- Autenticación segura mediante contraseñas cifradas.
+- Control de acceso según roles.
+- Administración de cuentas de usuario.
 
-## Estado del proyecto
+### Gestión de productos
+- Registro, consulta, edición y eliminación de productos.
+- Clasificación de joyas por categorías.
+- Almacenamiento y visualización de fotografías.
+- Administración de precios y disponibilidad.
 
-**En desarrollo.** La aplicación todavía no está preparada para su uso en producción.
+### Gestión de inventario
+- Registro de compras de inventario.
+- Control de existencias.
+- Actualización de cantidades disponibles.
+- Registro de costos de adquisición.
 
-## Equipo de desarrollo
+### Gestión de clientes y pedidos
+- Registro y administración de clientes.
+- Catálogo de productos.
+- Carrito de compras.
+- Proceso de realización de pedidos.
+- Consulta y seguimiento de pedidos.
 
-- **Zahid Zambrano:** backend, base de datos e integración.
-- **José Alberto Rosado:** frontend, diseño de interfaces y experiencia de usuario.
+### Gestión financiera
+- Registro de ingresos y gastos.
+- Control de costos relacionados con el inventario.
+- Consulta de información financiera del negocio.
 
-## Proyecto académico
+### Inteligencia artificial
+- Integración con la API de Google Gemini.
+- Asistente inteligente disponible dentro del sistema.
+- Interacción con los usuarios mediante inteligencia artificial.
 
-Universidad Bolivariana del Ecuador (UBE).
+## 🌐 Aplicación web
 
-Carrera de Ingeniería en Sistemas Inteligentes.
+**Hosting:** InfinityFree
+
+**Enlace:** https://zahiddev.infinityfreeapp.com/L%C3%BAmina/public/index.php
+
+## 📚 Información académica
+
+**Asignatura:** Programación Web Avanzada
+
+**Proyecto:** Sistema de Gestión para Joyería LÚMINA
+
+**Arquitectura:** Modelo-Vista-Controlador (MVC)
+
+**Base de datos:** MySQL
+
+**Framework:** Laravel 12
